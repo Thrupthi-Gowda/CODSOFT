@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thrupthi B S | Portfolio</title>
+<style>
+/* ===== Global Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body {
+  background: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ===== Navbar ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10%;
+  background: #0f172a;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+nav h2 {
+  color: #38bdf8;
+  font-size: 28px;
+}
+nav ul {
+  display: flex;
+  list-style: none;
+}
+nav ul li {
+  margin-left: 25px;
+}
+nav ul li a {
+  color: white;
+  font-weight: 600;
+  transition: 0.3s;
+}
+nav ul li a:hover {
+  color: #38bdf8;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  height: 90vh;
+  background: linear-gradient(135deg,#0f172a,#1e3a8a);
+  color: white;
+  padding: 0 10%;
+}
+.hero img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 5px solid #dae7ec;
+  object-fit: cover;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  transition: transform 0.5s ease;
+}
+.hero img:hover {
+  transform: scale(1.05) rotate(3deg);
+}
+.hero-text h1 {
+  font-size: 52px;
+  margin-bottom: 20px;
+}
+.hero-text span {
+  color: #38bdf8;
+}
+.hero-text p {
+  font-size: 20px;
+  margin-bottom: 25px;
+  color: #d1d5db;
+}
+.hero-text button {
+  padding: 14px 30px;
+  border: none;
+  background: #38bdf8;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.hero-text button:hover {
+  background: #0284c7;
+  transform: translateY(-3px);
+}
+
+/* ===== Section Titles ===== */
+section {
+  padding: 100px 10%;
+  text-align: center;
+}
+section h2 {
+  font-size: 36px;
+  margin-bottom: 40px;
+  color: #0f172a;
+  position: relative;
+  display: inline-block;
+}
+section h2::after {
+  content: "";
+  width: 50px;
+  height: 4px;
+  background: #38bdf8;
+  display: block;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* ===== About Section ===== */
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  text-align: left;
+}
+.about-container img {
+  width: 250px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.about-container p {
+  max-width: 600px;
+  font-size: 18px;
+  color: #555;
+}
+
+/* ===== Skills Section ===== */
+.skills-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+}
+.skill {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  font-weight: bold;
+  transition: 0.3s;
+}
+.skill:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ===== Projects Section ===== */
+.projects-container {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.project-card {
+  width: 320px;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: 0.4s;
+  cursor: pointer;
+}
+.project-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: 0.4s;
+}
+.project-card img:hover {
+  transform: scale(1.05);
+}
+.project-card h3 {
+  margin: 15px 0;
+  font-size: 22px;
+}
+.project-card p {
+  padding: 0 15px 20px;
+  color: #555;
+  font-size: 16px;
+}
+
+/* ===== Resume Section ===== */
+.resume-section a {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #38bdf8;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.resume-section a:hover {
+  background: #0284c7;
+  transform: translateY(-3px);
+}
+
+/* ===== Modern Contact Section ===== */
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-top: 50px;
+}
+.contact-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.info-card {
+  background: linear-gradient(135deg, #38bdf8, #0f172a);
+  color: white;
+  padding: 20px 25px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  transition: 0.3s;
+}
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+.info-card strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.info-card a {
+  color: white;
+  transition: 0.3s;
+}
+.info-card a:hover {
+  color: #e0f7ff;
+  text-decoration: underline;
+}
+.contact-form {
+  flex: 1;
+}
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.contact-form input,
+.contact-form textarea {
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #38bdf8;
+  outline: none;
+  box-shadow: 0 0 15px rgba(56,189,248,0.3);
+}
+.contact-form button {
+  padding: 15px;
+  border: none;
+  background: #38bdf8;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.contact-form button:hover {
+  background: #0284c7;
+  transform: translateY(-3px);
+}
+
+/* ===== Footer ===== */
+footer {
+  background: #043661;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 50px;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* ===== Responsive ===== */
+@media(max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-text {
+    text-align: center;
+  }
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .contact-container {
+    flex-direction: column;
+  }
+  .contact-info, .contact-form {
+    flex: unset;
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+<h2>Thrupthi B S</h2>
+<ul>
+<li><a href="#hero">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#resume">Resume</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+<img src="photo.jpg" alt="Thrupthi B S">
+<div class="hero-text">
+<h1>Hello, I'm <span>Thrupthi</span></h1>
+<p>Aspiring Web Developer passionate about building modern websites and creating visually stunning projects.</p>
+<button>View My Work</button>
+</div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+<h2>About Me</h2>
+<div class="about-container">
+<p>I am a passionate web developer focusing on creating modern websites using HTML, CSS, JavaScript, and responsive design. I love clean UI and continuously improving my skills to create user-friendly and impressive web projects.</p>
+</div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+<h2>My Skills</h2>
+<div class="skills-container">
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Python</div>
+<div class="skill">C Programming</div>
+<div class="skill">Responsive Design</div>
+</div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects-container">
+<div class="project-card">
+<img src="https://picsum.photos/300/200">
+<h3>Portfolio Website</h3>
+<p>A responsive personal portfolio created using HTML and CSS.</p>
+</div>
+<div class="project-card">
+<img src="https://picsum.photos/301/200">
+<h3>Landing Page</h3>
+<p>A modern landing page with clean UI and responsive layout.</p>
+</div>
+<div class="project-card">
+<img src="https://picsum.photos/302/200">
+<h3>Business Website</h3>
+<p>A sample business website showcasing services and contact info.</p>
+</div>
+</div>
+</section>
+
+<!-- Resume Section -->
+<section id="resume" class="resume-section">
+<h2>Resume</h2>
+<a href="Thrupthi_Resume.pdf.jpeg" download>Download My Resume</a>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="contact-container">
+  <!-- Left: Contact Info -->
+  <div class="contact-info">
+    <div class="info-card">
+      <strong>Email:</strong>
+      <p>thrupthibs9@gmail.com</p>
+    </div>
+    <div class="info-card">
+      <strong>Phone:</strong>
+      <p>+91 81478 72567</p>
+    </div>
+    <div class="info-card">
+      <strong>LinkedIn:</strong>
+      <p><a href="#" target="_blank">linkedin.com/in/thrupthi</a></p>
+    </div>
+    <div class="info-card">
+      <strong>GitHub:</strong>
+      <p><a href="#" target="_blank">github.com/thrupthi</a></p>
+    </div>
+  </div>
+
+  <!-- Right: Contact Form -->
+  <div class="contact-form">
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <input type="text" placeholder="Phone Number" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<p>© 2026 Thrupthi B S | Web Developer</p>
+</footer>
+
+</body>
+</html>
